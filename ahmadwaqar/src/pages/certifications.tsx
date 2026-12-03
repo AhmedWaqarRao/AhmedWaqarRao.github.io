@@ -341,7 +341,7 @@ const Certifications: FC = () => {
                   <p className="text-sm text-indigo-600 font-medium">
                     {certification.issuer}
                   </p>
-                  <p className="text-xs md:text-sm text-gray-500">{certification.issueDate}</p>
+                  <p className="text-xs md:text-sm text-gray-500" style={certification.course ? { flexShrink: 0, marginLeft: 12 } : undefined}>{certification.issueDate}</p>
                 </div>
                 
                 {certification.course && <p className="mt-3 text-sm text-gray-600">Course: {certification.course}</p>}
