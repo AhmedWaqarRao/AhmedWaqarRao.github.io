@@ -337,15 +337,15 @@ const Certifications: FC = () => {
                 <h2 className="text-lg md:text-xl font-semibold text-gray-800">
                   {certification.title}
                 </h2>
-                <div className={certification.course ? "mt-2 space-y-2" : "flex justify-between items-center mt-2"}>
+                <div className="flex justify-between items-center mt-2">
                   <p className="text-sm text-indigo-600 font-medium">
                     {certification.issuer}
                   </p>
-                  <p className="text-xs md:text-sm text-gray-500">{certification.course && "Certificate Issued: "}{certification.issueDate}</p>
+                  <p className="text-xs md:text-sm text-gray-500">{certification.issueDate}</p>
                 </div>
                 
-                {certification.course && <p className="mt-3 text-sm text-gray-600"><span className="font-medium">Course:</span> {certification.course}</p>}
-                {certification.duration && <p className="mt-1 text-sm text-gray-600"><span className="font-medium">Duration:</span> {certification.duration}</p>}
+                {certification.course && <p className="mt-3 text-sm text-gray-600">Course: {certification.course}</p>}
+                {certification.duration && <p className="mt-1 text-sm text-gray-600">Duration: {certification.duration}</p>}
                 {certification.description && <p className="mt-3 text-sm text-gray-700 leading-relaxed">{certification.description}</p>}
                 {certification.credentialId && (
                   <p className="text-xs text-gray-500 mt-2">
@@ -369,22 +369,20 @@ const Certifications: FC = () => {
               </div>
 
               <div className="mt-4 flex justify-between items-center">
-                <button
-                  type="button"
-                  aria-label={`View ${certification.title} certificate`}
-                  className={certification.course ? "w-full bg-gray-50 rounded-lg overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600" : "w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer"}
+                <div
+                  className="w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer"
                   onClick={() => handleShowImage(certification.imageUrl)}
                 >
                   {certification.imageUrl ? (
                     <img
                       src={certification.imageUrl}
                       alt={certification.title}
-                      className={certification.course ? "w-full h-auto object-contain" : "w-full h-full object-cover"}
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <span className="text-gray-500 text-xs text-center p-2">No Image Available</span>
                   )}
-                </button>
+                </div>
                 
                 {/* {certification.credentialUrl && (
                   <button 
@@ -395,12 +393,6 @@ const Certifications: FC = () => {
                   </button>
                 )} */}
               </div>
-              {certification.course && (
-                <div className="mt-3">
-                  <p className="text-xs text-gray-500">Student ID redacted for privacy.</p>
-                  <a href={certification.credentialUrl} download className="inline-flex min-h-[44px] items-center gap-2 mt-3 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"><Download size={16} aria-hidden="true" />Download Certificate</a>
-                </div>
-              )}
             </div>
           ))}
         </div>
@@ -426,6 +418,7 @@ const Certifications: FC = () => {
                 className="w-full h-auto max-h-[70vh] object-contain"
               />
             </div>
+            {selectedImage !== "/certifications/teaching-assistant-npu-redacted.png" && (
             <div className="p-4 border-t flex justify-end">
               <a 
                 href={selectedImage} 
@@ -435,6 +428,7 @@ const Certifications: FC = () => {
                 <Download size={16} className="mr-1" /> Download Image
               </a>
             </div>
+            )}
           </div>
         </div>
       )}

@@ -31,7 +31,6 @@ const experiences: ExperienceItem[] = [
     certificateIssued: "1 July 2026",
     description: "Awarded a Teaching Assistant Certificate by the International College of Northwestern Polytechnical University for serving as a Teaching Assistant for College Physics IV (Part 01). Provided academic and instructional support to enhance course delivery, undergraduate student learning and classroom engagement.",
     skills: ["Teaching Assistance", "College Physics", "Academic Support"],
-    certificate: "/certifications/teaching-assistant-npu-redacted.png",
     certificateImage: "/certifications/teaching-assistant-npu-redacted.png",
   },
   {
@@ -251,14 +250,12 @@ const Experience: FC = () => {
                 </div>
               )}
               {exp.certificateImage && (
-                <figure className="mt-5 max-w-2xl">
-                  <a href={exp.certificateImage} target="_blank" rel="noopener noreferrer" className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="View full-size Teaching Assistant Certificate (student ID redacted)">
-                    <img src={exp.certificateImage} alt="Teaching Assistant Certificate — Northwestern Polytechnical University; student ID redacted in both language sections" width={1600} height={1114} loading="lazy" className="w-full h-auto rounded-lg border border-gray-200" />
+                <div className="mt-4 flex justify-between items-center">
+                  <a href={exp.certificateImage} target="_blank" rel="noopener noreferrer" aria-label="Teaching Assistant Certificate" className="w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer">
+                    <img src={exp.certificateImage} alt="Teaching Assistant Certificate" width={1600} height={1114} loading="lazy" className="w-full h-full object-cover" />
                   </a>
-                  <figcaption className="mt-2 text-sm text-gray-500">Student ID redacted for privacy.</figcaption>
-                </figure>
+                </div>
               )}
-              {exp.certificateImage && <a href={exp.certificateImage} download className="inline-flex min-h-[44px] items-center mt-3 mr-3 px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100">Download Certificate</a>}
               {exp.certificate && (
   <a
     href={exp.certificate}

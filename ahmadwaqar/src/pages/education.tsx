@@ -1,7 +1,5 @@
 // src/pages/Education.tsx
 import { FC, useState } from "react";
-import { GraduationCap } from "lucide-react";
-import { AcademicHeader } from "../components/academicUI";
 
 interface EducationItem {
   institution: string;
@@ -94,12 +92,14 @@ const education: EducationItem[] = [
 
 const Education: FC = () => {
   return (
-    <div className="academic-page">
-      <AcademicHeader title="Education" eyebrow="Academic background" icon={GraduationCap} />
-      <div className="academic-education-history space-y-6">
-        {education.map((edu, index) => <EducationCard key={index} edu={edu} />)}
-      </div>
+    <div className="min-h-screen bg-gray-100 p-8">
+      <h1 className="text-4xl font-bold text-center mb-10">Education</h1>
 
+      <div className="space-y-6 max-w-5xl mx-auto">
+        {education.map((edu, index) => (
+          <EducationCard key={index} edu={edu} />
+        ))}
+      </div>
     </div>
   );
 };

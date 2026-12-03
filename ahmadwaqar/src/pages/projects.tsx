@@ -1,7 +1,6 @@
 // src/pages/Projects.tsx
 import { FC } from "react";
-import { Github, BrainCircuit, FileText, ArrowUpRight, BookOpen } from "lucide-react";
-import { AcademicHeader, AcceptedBadge, DocumentPreview } from "../components/academicUI";
+import { Github } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface Project {
@@ -484,54 +483,45 @@ const projects: Project[] = [
 ];
 
 const Projects: FC = () => {
-  const featured = projects[0];
-
   return (
-    <div className="academic-page">
-      <AcademicHeader title="Projects" eyebrow="Research & applied work" icon={BrainCircuit} />
+    <div className="min-h-screen bg-gray-100 p-8">
+      <h1 className="text-4xl font-bold text-center mb-10">Projects</h1>
 
-      <article id={featured.anchor} className="academic-feature academic-project-feature" aria-labelledby="featured-project-title">
-        <div className="academic-feature-grid">
-          <div className="academic-feature-copy">
-            <div className="academic-feature-topline">
-              <p className="academic-eyebrow"><BrainCircuit size={16} aria-hidden="true" />Recent research</p>
-              <AcceptedBadge>Accepted for publication</AcceptedBadge>
-            </div>
-            <h2 id="featured-project-title">{featured.title}</h2>
-            <p className="academic-description">{featured.description}</p>
-            <dl className="academic-facts">
-              <div className="academic-fact-wide"><dt>Category</dt><dd>{featured.category}</dd></div>
-              <div className="academic-fact-wide"><dt>Status</dt><dd>{featured.status}</dd></div>
-            </dl>
-            <div className="academic-actions">
-              <Link to={featured.publication!} className="academic-button"><BookOpen size={17} aria-hidden="true" />View publication and acceptance documents<ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <a href={featured.acceptancePdf} target="_blank" rel="noopener noreferrer" className="academic-button academic-button-secondary"><FileText size={17} aria-hidden="true" />Acceptance letter (PDF)</a>
-            </div>
-          </div>
-          <aside className="academic-evidence" aria-label="Research acceptance letter preview">
-            <p className="academic-evidence-title"><FileText size={19} aria-hidden="true" />Research acceptance</p>
-            <p className="academic-evidence-subtitle">Interpersona: An International Journal</p>
-            <DocumentPreview src="/publications/llama-bicmhs/acceptance-letter.jpeg" label="Acceptance letter screenshot" width={852} height={904} />
-          </aside>
-        </div>
-      </article>
-
-      <p className="academic-section-label">More projects</p>
-      <div className="academic-archive">
-        {projects.slice(1).map((project, index) => (
-          <article key={index} className="academic-archive-card">
+      <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        {projects.map((project, index) => (
+          <div
+            key={index}
+            id={project.anchor}
+            className="bg-white shadow-lg rounded-2xl p-6 flex flex-col justify-between"
+          >
             <div>
-              <h2>{project.title}</h2>
-              {project.period && <p className="text-sm text-gray-500 mt-2">{project.period}</p>}
-              {project.institution && <p className="text-sm text-indigo-600 font-medium">{project.institution}</p>}
-              <p className="mt-3 text-gray-700 text-sm leading-relaxed">{project.description}</p>
+              <h2 className="text-xl font-semibold text-gray-800">
+                {project.publication ? <Link to={project.publication}>{project.title}</Link> : project.title}
+              </h2>
+              {project.period && (
+                <p className="text-sm text-gray-500">{project.period}</p>
+              )}
+              {project.institution && (
+                <p className="text-sm text-indigo-600 font-medium">
+                  {project.institution}
+                </p>
+              )}
+              <p className="mt-3 text-gray-700">{project.description}</p>
+              {project.category && <p className="mt-3 text-sm text-indigo-600 font-medium">Category: {project.category}</p>}
+              {project.status && <p className="mt-2 text-sm text-gray-600">Status: {project.status}</p>}
             </div>
+
             {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[44px] items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                <Github size={18} className="mr-2" aria-hidden="true" /> View on GitHub
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"
+              >
+                <Github size={18} className="mr-2" /> View on GitHub
               </a>
             )}
-          </article>
+          </div>
         ))}
       </div>
     </div>
