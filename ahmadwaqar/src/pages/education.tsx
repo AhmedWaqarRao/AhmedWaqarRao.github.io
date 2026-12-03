@@ -100,6 +100,38 @@ const Education: FC = () => {
           <EducationCard key={index} edu={edu} />
         ))}
       </div>
+
+      <section className="space-y-6 max-w-5xl mx-auto mt-10" aria-labelledby="academic-achievements">
+        <h2 id="academic-achievements" className="text-2xl font-bold text-gray-800">Academic Achievements</h2>
+        <div id="teaching-assistant-npu" className="bg-white shadow-lg rounded-2xl p-6 hover:shadow-xl transition">
+          <h3 className="text-lg font-semibold text-gray-800">Teaching Assistant — Northwestern Polytechnical University</h3>
+          <p className="text-sm text-indigo-600 font-medium">International College, Northwestern Polytechnical University, China.</p>
+          <div className="mt-3 space-y-1 text-sm text-gray-600">
+            <p><span className="font-medium">Course:</span> College Physics IV (Part 01)</p>
+            <p><span className="font-medium">Duration:</span> March–May 2026</p>
+            <p><span className="font-medium">Certificate Issued:</span> 1 July 2026</p>
+          </div>
+          <p className="mt-4 text-gray-700 leading-relaxed">
+            Awarded a Teaching Assistant Certificate by the International College of Northwestern Polytechnical University for serving as a Teaching Assistant for College Physics IV (Part 01). Provided academic and instructional support to enhance course delivery, undergraduate student learning and classroom engagement.
+          </p>
+          <figure className="mt-6">
+            <a href="/certifications/teaching-assistant-npu-redacted.png" target="_blank" rel="noopener noreferrer" className="block text-sm text-indigo-600 hover:underline">
+              <img
+                src="/certifications/teaching-assistant-npu-redacted.png"
+                alt="Teaching Assistant Certificate issued by Northwestern Polytechnical University on 1 July 2026; student ID redacted in both language sections"
+                width={1600}
+                height={1114}
+                className="w-full h-auto rounded-lg border border-gray-200"
+                loading="lazy"
+              />
+              <span className="block mt-2">View full-size certificate (student ID redacted)</span>
+            </a>
+          </figure>
+          <a href="/certifications/teaching-assistant-npu-redacted.png" download className="inline-block mt-3 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg shadow hover:bg-indigo-700 transition">
+            Download Certificate
+          </a>
+        </div>
+      </section>
     </div>
   );
 };

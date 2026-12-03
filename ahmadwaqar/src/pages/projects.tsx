@@ -1,6 +1,7 @@
 // src/pages/Projects.tsx
 import { FC } from "react";
 import { Github } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface Project {
   title: string;
@@ -8,9 +9,23 @@ interface Project {
   institution?: string;
   description: string;
   github?: string;
+  anchor?: string;
+  category?: string;
+  status?: string;
+  publication?: string;
+  acceptancePdf?: string;
 }
 
 const projects: Project[] = [
+  {
+    anchor: "llama-bicmhs-project",
+    title: "LLaMA-BiCMHS: Bilingual, Privacy-Aware Large Language Model Framework for Contextualised Mental Health Support",
+    description: "A research project focused on developing a bilingual, privacy-aware large language model framework for contextualised mental health support. The project explores artificial intelligence, bilingual communication and privacy-aware technologies for responsible mental health applications.",
+    category: "Artificial Intelligence, Large Language Models and Research.",
+    status: "Research paper accepted for publication.",
+    publication: "/publications#llama-bicmhs",
+    acceptancePdf: "/publications/llama-bicmhs/acceptance-letter.pdf",
+  },
   {
     title: "Efficient Real-Time Dynamic Pruning Techniques for Optimizing Target Detection Models in UAVs",
     period: "Jul 2025",
@@ -486,6 +501,7 @@ const Projects: FC = () => {
         {projects.map((project, index) => (
           <div
             key={index}
+            id={project.anchor}
             className="bg-white shadow-lg rounded-2xl p-6 flex flex-col justify-between"
           >
             <div>
@@ -501,7 +517,28 @@ const Projects: FC = () => {
                 </p>
               )}
               <p className="mt-3 text-gray-700">{project.description}</p>
+              {project.category && (
+                <p className="mt-3 text-sm text-indigo-600 font-medium">
+                  <span className="font-semibold">Category:</span> {project.category}
+                </p>
+              )}
+              {project.status && (
+                <p className="mt-2 text-sm text-gray-600">
+                  <span className="font-medium">Status:</span> {project.status}
+                </p>
+              )}
             </div>
+
+            {project.publication && (
+              <div className="mt-4 flex flex-wrap gap-4 text-blue-600 font-medium">
+                <Link to={project.publication} className="hover:text-blue-800 hover:underline">
+                  View publication and acceptance documents
+                </Link>
+                <a href={project.acceptancePdf} target="_blank" rel="noopener noreferrer" className="hover:text-blue-800 hover:underline">
+                  Acceptance letter (PDF)
+                </a>
+              </div>
+            )}
 
             {project.github && (
               <a
