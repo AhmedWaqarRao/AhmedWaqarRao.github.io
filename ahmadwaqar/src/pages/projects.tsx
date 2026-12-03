@@ -50,16 +50,6 @@ const projects: Project[] = [
     // tags: ["Deep Learning", "Wavelet Transform", "Colormap Selection", "Flow Regimes"],
   },
   {
-    title:
-      "Time Aware Deep Reinforcement Learning Framework for Dynamics Multi Agent Perception",
-    description:
-      "This research introduces a time-aware deep reinforcement learning framework designed to enhance dynamic multi-agent perception, enabling improved decision-making and coordination among agents in complex environments.",
-    
-  },
-  
-  
-  
-  {
     title: "Real-Time License Plate Detection and Vehicle Speed Estimation Using Deep Learning",
     period: "Jul 2025",
     institution: "GitHub Project",

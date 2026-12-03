@@ -1,6 +1,6 @@
 // src/pages/Education.tsx
 import { FC, useState } from "react";
-import { GraduationCap, Award, ShieldCheck, Download, ExternalLink } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { AcademicHeader } from "../components/academicUI";
 
 interface EducationItem {
@@ -100,42 +100,6 @@ const Education: FC = () => {
         {education.map((edu, index) => <EducationCard key={index} edu={edu} />)}
       </div>
 
-      <section aria-labelledby="academic-achievements">
-        <div className="academic-achievement-heading">
-          <span><Award size={22} aria-hidden="true" /></span>
-          <h2 id="academic-achievements">Academic Achievements</h2>
-        </div>
-        <article id="teaching-assistant-npu" className="academic-feature academic-achievement" aria-labelledby="teaching-assistant-title">
-          <div className="academic-feature-grid">
-            <div className="academic-feature-copy">
-              <p className="academic-eyebrow">Teaching & academic service</p>
-              <h3 id="teaching-assistant-title">Teaching Assistant — Northwestern Polytechnical University</h3>
-              <p className="academic-authors">International College, Northwestern Polytechnical University, China.</p>
-              <dl className="academic-facts">
-                <div className="academic-fact-wide"><dt>Course</dt><dd>College Physics IV (Part 01)</dd></div>
-                <div><dt>Duration</dt><dd>March–May 2026</dd></div>
-                <div><dt>Certificate Issued</dt><dd>1 July 2026</dd></div>
-              </dl>
-              <p className="academic-description">
-                Awarded a Teaching Assistant Certificate by the International College of Northwestern Polytechnical University for serving as a Teaching Assistant for College Physics IV (Part 01). Provided academic and instructional support to enhance course delivery, undergraduate student learning and classroom engagement.
-              </p>
-              <div className="academic-actions">
-                <a href="/certifications/teaching-assistant-npu-redacted.png" download className="academic-button"><Download size={17} aria-hidden="true" />Download Certificate</a>
-              </div>
-            </div>
-            <div className="academic-evidence">
-              <p className="academic-evidence-title"><Award size={19} aria-hidden="true" />Teaching Assistant Certificate</p>
-              <a href="/certifications/teaching-assistant-npu-redacted.png" target="_blank" rel="noopener noreferrer" className="academic-certificate" aria-label="View full-size certificate (student ID redacted)">
-                <img src="/certifications/teaching-assistant-npu-redacted.png" alt="Teaching Assistant Certificate issued by Northwestern Polytechnical University on 1 July 2026; student ID redacted in both language sections" width={1600} height={1114} loading="lazy" />
-              </a>
-              <p className="academic-certificate-caption"><ShieldCheck size={15} aria-hidden="true" />Student ID redacted for privacy</p>
-              <div className="academic-actions">
-                <a href="/certifications/teaching-assistant-npu-redacted.png" target="_blank" rel="noopener noreferrer" className="academic-button academic-button-secondary"><ExternalLink size={16} aria-hidden="true" />View full-size certificate (student ID redacted)</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
     </div>
   );
 };

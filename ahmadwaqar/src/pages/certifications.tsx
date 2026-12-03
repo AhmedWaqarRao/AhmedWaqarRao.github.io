@@ -11,9 +11,25 @@ interface Certification {
   skills: string[];
   imageUrl?: string;
   credentialUrl?: string;
+  anchor?: string;
+  course?: string;
+  duration?: string;
+  description?: string;
 }
 
 const certifications: Certification[] = [
+  {
+    anchor: "teaching-assistant-npu",
+    title: "Teaching Assistant — Northwestern Polytechnical University",
+    issuer: "International College, Northwestern Polytechnical University, China.",
+    issueDate: "1 July 2026",
+    course: "College Physics IV (Part 01)",
+    duration: "March–May 2026",
+    description: "Awarded a Teaching Assistant Certificate by the International College of Northwestern Polytechnical University for serving as a Teaching Assistant for College Physics IV (Part 01). Provided academic and instructional support to enhance course delivery, undergraduate student learning and classroom engagement.",
+    skills: ["Teaching Assistance", "College Physics", "Academic Support"],
+    imageUrl: "/certifications/teaching-assistant-npu-redacted.png",
+    credentialUrl: "/certifications/teaching-assistant-npu-redacted.png",
+  },
   {
     title: "Advanced Learning Algorithms",
     issuer: "Coursera",
@@ -314,19 +330,23 @@ const Certifications: FC = () => {
           {certifications.map((certification, index) => (
             <div
               key={index}
+              id={certification.anchor}
               className="bg-white shadow-lg rounded-2xl p-5 md:p-6 flex flex-col justify-between transition-transform duration-300 hover:scale-105"
             >
               <div>
                 <h2 className="text-lg md:text-xl font-semibold text-gray-800">
                   {certification.title}
                 </h2>
-                <div className="flex justify-between items-center mt-2">
+                <div className={certification.course ? "mt-2 space-y-2" : "flex justify-between items-center mt-2"}>
                   <p className="text-sm text-indigo-600 font-medium">
                     {certification.issuer}
                   </p>
-                  <p className="text-xs md:text-sm text-gray-500">{certification.issueDate}</p>
+                  <p className="text-xs md:text-sm text-gray-500">{certification.course && "Certificate Issued: "}{certification.issueDate}</p>
                 </div>
                 
+                {certification.course && <p className="mt-3 text-sm text-gray-600"><span className="font-medium">Course:</span> {certification.course}</p>}
+                {certification.duration && <p className="mt-1 text-sm text-gray-600"><span className="font-medium">Duration:</span> {certification.duration}</p>}
+                {certification.description && <p className="mt-3 text-sm text-gray-700 leading-relaxed">{certification.description}</p>}
                 {certification.credentialId && (
                   <p className="text-xs text-gray-500 mt-2">
                     Credential ID: {certification.credentialId}
@@ -349,20 +369,22 @@ const Certifications: FC = () => {
               </div>
 
               <div className="mt-4 flex justify-between items-center">
-                <div 
-                  className="w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer"
+                <button
+                  type="button"
+                  aria-label={`View ${certification.title} certificate`}
+                  className={certification.course ? "w-full bg-gray-50 rounded-lg overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600" : "w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer"}
                   onClick={() => handleShowImage(certification.imageUrl)}
                 >
                   {certification.imageUrl ? (
                     <img
                       src={certification.imageUrl}
                       alt={certification.title}
-                      className="w-full h-full object-cover"
+                      className={certification.course ? "w-full h-auto object-contain" : "w-full h-full object-cover"}
                     />
                   ) : (
                     <span className="text-gray-500 text-xs text-center p-2">No Image Available</span>
                   )}
-                </div>
+                </button>
                 
                 {/* {certification.credentialUrl && (
                   <button 
@@ -373,6 +395,12 @@ const Certifications: FC = () => {
                   </button>
                 )} */}
               </div>
+              {certification.course && (
+                <div className="mt-3">
+                  <p className="text-xs text-gray-500">Student ID redacted for privacy.</p>
+                  <a href={certification.credentialUrl} download className="inline-flex min-h-[44px] items-center gap-2 mt-3 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"><Download size={16} aria-hidden="true" />Download Certificate</a>
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -5,17 +5,35 @@ import { Briefcase, Calendar } from "lucide-react";
 interface ExperienceItem {
   role: string;
   company: string;
-  type: string;
+  type?: string;
   location: string;
   start: string;
   end: string;
   description: string;
   skills?: string[];
-  certificate?: string; 
+  certificate?: string;
+  anchor?: string;
+  course?: string;
+  certificateIssued?: string;
+  certificateImage?: string;
 }
 
 
 const experiences: ExperienceItem[] = [
+  {
+    anchor: "teaching-assistant-npu",
+    role: "Teaching Assistant — Northwestern Polytechnical University",
+    company: "International College, Northwestern Polytechnical University",
+    location: "China",
+    start: "March 2026",
+    end: "May 2026",
+    course: "College Physics IV (Part 01)",
+    certificateIssued: "1 July 2026",
+    description: "Awarded a Teaching Assistant Certificate by the International College of Northwestern Polytechnical University for serving as a Teaching Assistant for College Physics IV (Part 01). Provided academic and instructional support to enhance course delivery, undergraduate student learning and classroom engagement.",
+    skills: ["Teaching Assistance", "College Physics", "Academic Support"],
+    certificate: "/certifications/teaching-assistant-npu-redacted.png",
+    certificateImage: "/certifications/teaching-assistant-npu-redacted.png",
+  },
   {
     role: "Graduate Research Assistant",
     company: "Northwestern Polytechnical University",
@@ -198,6 +216,7 @@ const Experience: FC = () => {
         {experiences.map((exp, idx) => (
           <div
             key={idx}
+            id={exp.anchor}
             className="relative border-l-4 border-blue-500 pl-6 pb-8"
           >
             <div className="absolute -left-3 top-1 w-6 h-6 bg-blue-500 rounded-full"></div>
@@ -207,13 +226,15 @@ const Experience: FC = () => {
                 {exp.role}
               </h2>
               <p className="text-gray-600 font-medium">
-                {exp.company} · {exp.type}
+                {exp.company}{exp.type && <> · {exp.type}</>}
               </p>
               <p className="text-gray-500 text-sm">{exp.location}</p>
               <p className="flex items-center gap-2 text-sm text-gray-500 mt-1">
                 <Calendar size={16} />
                 {exp.start} - {exp.end}
               </p>
+              {exp.course && <p className="mt-3 text-sm text-gray-600"><span className="font-medium">Course:</span> {exp.course}</p>}
+              {exp.certificateIssued && <p className="mt-1 text-sm text-gray-600"><span className="font-medium">Certificate Issued:</span> {exp.certificateIssued}</p>}
               <p className="mt-3 text-gray-700 leading-relaxed">
                 {exp.description}
               </p>
@@ -229,6 +250,15 @@ const Experience: FC = () => {
                   ))}
                 </div>
               )}
+              {exp.certificateImage && (
+                <figure className="mt-5 max-w-2xl">
+                  <a href={exp.certificateImage} target="_blank" rel="noopener noreferrer" className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="View full-size Teaching Assistant Certificate (student ID redacted)">
+                    <img src={exp.certificateImage} alt="Teaching Assistant Certificate — Northwestern Polytechnical University; student ID redacted in both language sections" width={1600} height={1114} loading="lazy" className="w-full h-auto rounded-lg border border-gray-200" />
+                  </a>
+                  <figcaption className="mt-2 text-sm text-gray-500">Student ID redacted for privacy.</figcaption>
+                </figure>
+              )}
+              {exp.certificateImage && <a href={exp.certificateImage} download className="inline-flex min-h-[44px] items-center mt-3 mr-3 px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100">Download Certificate</a>}
               {exp.certificate && (
   <a
     href={exp.certificate}
