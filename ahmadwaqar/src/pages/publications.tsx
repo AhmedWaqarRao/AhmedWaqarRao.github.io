@@ -1,5 +1,7 @@
 import { FC, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { BookOpen, FileText, Download, ArrowUpRight, Linkedin, Clock3, Files } from "lucide-react";
+import { AcademicHeader, AcceptedBadge, DocumentPreview } from "../components/academicUI";
 
 interface Publication {
   id: number;
@@ -110,6 +112,7 @@ const publications: Publication[] = [
 
 const Publications: FC = () => {
   const { hash } = useLocation();
+  const featured = publications[0];
 
   useEffect(() => {
     if (hash === "#llama-bicmhs") {
@@ -118,93 +121,59 @@ const Publications: FC = () => {
   }, [hash]);
 
   return (
-    <div className="p-6 md:p-12">
-      <h1 className="text-3xl font-bold mb-8 text-gray-900">📚 Publications</h1>
+    <div className="academic-page">
+      <AcademicHeader title="Publications" eyebrow="Research & scholarship" icon={BookOpen} />
 
-      <div className="grid gap-8 md:grid-cols-2">
-        {publications.map((pub) => (
-          <div
-            key={pub.id}
-            id={pub.anchor}
-            className="group bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-6 flex flex-col"
-          >
-            <h2 className="text-xl font-semibold text-gray-800 group-hover:text-indigo-600 transition">
-              {pub.title}
-            </h2>
-
-            {pub.subtitle && (
-              <p className="text-sm text-gray-500 italic mt-1">{pub.subtitle}</p>
-            )}
-
-            {pub.authors && (
-              <div className="mt-4 space-y-2 text-sm text-gray-600">
-                <p><span className="font-medium text-gray-800">Authors:</span> {pub.authors}</p>
-                <p><span className="font-medium text-gray-800">Journal:</span> {pub.journal}</p>
-                <p><span className="font-medium text-gray-800">ISSN:</span> {pub.issn}</p>
-                <p><span className="font-medium text-gray-800">Acceptance Date:</span> {pub.acceptanceDate}</p>
-                <p className="font-medium text-indigo-600">{pub.status}</p>
-                <p>Awaiting online publication.</p>
-              </div>
-            )}
-
-            <p className="text-gray-700 mt-4 flex-grow leading-relaxed">
-              {pub.description}
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {pub.tags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="text-xs bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
+      <article id={featured.anchor} className="academic-feature" aria-labelledby="featured-publication-title">
+        <div className="academic-feature-grid">
+          <div className="academic-feature-copy">
+            <div className="academic-feature-topline">
+              <p className="academic-eyebrow">Research publication</p>
+              <AcceptedBadge>{featured.status}</AcceptedBadge>
             </div>
-
-            {pub.acceptancePdf && (
-              <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium text-indigo-600">
-                <a href={pub.acceptancePdf} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  Official acceptance letter (PDF)
-                </a>
-                <a href={pub.acceptancePdf} download className="hover:underline">
-                  Download acceptance PDF
-                </a>
-                <a href={pub.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  LinkedIn reference
-                </a>
-                <a href={pub.journalUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  Journal website
-                </a>
-              </div>
-            )}
-
-            {pub.screenshots && (
-              <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                {pub.screenshots.map((screenshot) => (
-                  <figure key={screenshot.src}>
-                    <a href={screenshot.src} target="_blank" rel="noopener noreferrer" className="block text-sm text-indigo-600 hover:underline">
-                      <img
-                        src={screenshot.src}
-                        alt={`LLaMA-BiCMHS — ${screenshot.label}`}
-                        width={screenshot.width}
-                        height={screenshot.height}
-                        className="w-full h-auto rounded-lg border border-gray-200"
-                        loading="lazy"
-                      />
-                      <span className="block mt-2">{screenshot.label} — view full size</span>
-                    </a>
-                  </figure>
-                ))}
-              </div>
-            )}
-
-            {/* <div className="mt-6 flex justify-end">
-              <button className="px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition">
-                View Details
-              </button>
-            </div> */}
+            <h2 id="featured-publication-title">{featured.title}</h2>
+            <p className="academic-authors"><span className="academic-field-label">Authors</span>{featured.authors}</p>
+            <p className="academic-description">{featured.description}</p>
+            <dl className="academic-facts">
+              <div className="academic-fact-wide"><dt>Journal</dt><dd>{featured.journal}</dd></div>
+              <div><dt>ISSN</dt><dd>{featured.issn}</dd></div>
+              <div><dt>Acceptance Date</dt><dd>{featured.acceptanceDate}</dd></div>
+            </dl>
+            <p className="academic-note"><Clock3 size={15} aria-hidden="true" />Awaiting online publication.</p>
+            <div className="academic-tags">{featured.tags.map(tag => <span key={tag} className="academic-tag">{tag}</span>)}</div>
           </div>
+
+          <aside className="academic-evidence" aria-label="Publication acceptance documents">
+            <p className="academic-evidence-title"><Files size={19} aria-hidden="true" />Acceptance documents</p>
+            <p className="academic-evidence-subtitle">Open a preview to read the full-size document.</p>
+            <div className="academic-documents">
+              {featured.screenshots?.map(screenshot => <DocumentPreview key={screenshot.src} {...screenshot} />)}
+            </div>
+            <div className="academic-actions">
+              <a href={featured.acceptancePdf} target="_blank" rel="noopener noreferrer" className="academic-button">
+                <FileText size={17} aria-hidden="true" />Official acceptance letter (PDF)<ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={featured.acceptancePdf} download className="academic-button academic-button-secondary">
+                <Download size={17} aria-hidden="true" />Download acceptance PDF
+              </a>
+            </div>
+            <div className="academic-references">
+              <a href={featured.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={15} aria-hidden="true" />LinkedIn reference<ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a href={featured.journalUrl} target="_blank" rel="noopener noreferrer">Journal website<ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <p className="academic-section-label">Further research</p>
+      <div className="academic-archive">
+        {publications.slice(1).map(pub => (
+          <article key={pub.id} className="academic-archive-card">
+            <h2>{pub.title}</h2>
+            {pub.subtitle && <p className="italic mt-2">{pub.subtitle}</p>}
+            <p className="mt-4">{pub.description}</p>
+            <div className="academic-tags">{pub.tags.map(tag => <span key={tag} className="academic-tag">{tag}</span>)}</div>
+          </article>
         ))}
       </div>
     </div>
