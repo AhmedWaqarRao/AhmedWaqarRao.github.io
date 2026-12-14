@@ -30,6 +30,24 @@ const certifications: Certification[] = [
     credentialUrl: "/fourthBeltAndRoad.jpg",
   },
   {
+    anchor: "student-assistant-iso-npu",
+    title: "Certificate of Assistantship (ISO) — Northwestern Polytechnical University",
+    issuer: "International School Office (ISO), Northwestern Polytechnical University, China.",
+    issueDate: "August 2026",
+    duration: "August 2025 – August 2026",
+    description:
+      "Awarded a Certificate of Assistantship by the International School Office (ISO) at Northwestern Polytechnical University for serving as a Student Assistant. Assisted ISO counselors in supporting international students and handling routine administrative and coordination tasks, strengthening administrative, organizational, teamwork, and cross-cultural communication skills.",
+    skills: [
+      "Administration",
+      "Organization",
+      "Teamwork",
+      "Cross-Cultural Communication",
+      "International Student Support",
+    ],
+    imageUrl: "/certifications/iso-student-assistant-npu.png",
+    credentialUrl: "/certifications/iso-student-assistant-npu.png",
+  },
+  {
     anchor: "teaching-assistant-npu",
     title: "Teaching Assistant — Northwestern Polytechnical University",
     issuer: "International College, Northwestern Polytechnical University, China.",
