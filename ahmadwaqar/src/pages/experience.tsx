@@ -21,6 +21,25 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    anchor: "student-assistant-iso-npu",
+    role: "Student Assistant — International School Office (ISO)",
+    company: "International School Office (ISO), Northwestern Polytechnical University",
+    type: "Assistantship",
+    location: "Xi'an, Shaanxi, China · On-site",
+    start: "Aug 2025",
+    end: "Aug 2026",
+    description:
+      "Awarded a Certificate of Assistantship by the International School Office (ISO) at Northwestern Polytechnical University for serving as a Student Assistant. Assisted ISO counselors in supporting the international student community and handling routine administrative and coordination tasks, strengthening administrative, organizational, teamwork, and cross-cultural communication skills.",
+    skills: [
+      "Administration",
+      "Organization",
+      "Teamwork",
+      "Cross-Cultural Communication",
+      "International Student Support",
+    ],
+    certificateImage: "/certifications/iso-student-assistant-npu.png",
+  },
+  {
     anchor: "teaching-assistant-npu",
     role: "Teaching Assistant — Northwestern Polytechnical University",
     company: "International College, Northwestern Polytechnical University",
@@ -251,8 +270,8 @@ const Experience: FC = () => {
               )}
               {exp.certificateImage && (
                 <div className="mt-4 flex justify-between items-center">
-                  <a href={exp.certificateImage} target="_blank" rel="noopener noreferrer" aria-label="Teaching Assistant Certificate" className="w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer">
-                    <img src={exp.certificateImage} alt="Teaching Assistant Certificate" width={1600} height={1114} loading="lazy" className="w-full h-full object-cover" />
+                  <a href={exp.certificateImage} target="_blank" rel="noopener noreferrer" aria-label={`${exp.role} Certificate`} className="w-20 h-20 md:w-24 md:h-24 bg-gray-200 rounded flex items-center justify-center overflow-hidden cursor-pointer">
+                    <img src={exp.certificateImage} alt={`${exp.role} Certificate`} loading="lazy" className="w-full h-full object-cover" />
                   </a>
                 </div>
               )}

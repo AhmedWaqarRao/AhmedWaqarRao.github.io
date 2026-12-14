@@ -52,6 +52,17 @@ const workshops: Event[] = [
 
 const conferences: Event[] = [
   {
+    title:
+      "4th Belt and Road Academic Forum – Oral Presentation Award (First Prize Winner)",
+    issuer: "International College, Northwestern Polytechnical University",
+    issueDate: "December 4, 2026",
+    skills: ["Oral Presentation", "Research Excellence", "Academic Research", "Public Speaking"],
+    imageUrl: "/fourthBeltAndRoad.jpg",
+    location: "Xi’an, China",
+    details:
+      "Awarded First Prize (Certificate of Honor) in the Oral Presentation of Scholarly Articles at the 4th Belt and Road Academic Forum, hosted by the International College of Northwestern Polytechnical University. Recognized for masterful delivery, intellectual depth, compelling engagement, and delivering the most impactful oral presentation at the forum.",
+  },
+  {
     title: "First Belt and Road Academic Forum of Engineering and Technology",
     issuer: "Northwestern Polytechnical University",
     issueDate: "May 2024",

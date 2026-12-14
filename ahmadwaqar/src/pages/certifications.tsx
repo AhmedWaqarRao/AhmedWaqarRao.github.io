@@ -19,6 +19,17 @@ interface Certification {
 
 const certifications: Certification[] = [
   {
+    anchor: "fourth-belt-and-road-first-prize",
+    title: "Oral Presentation Award (First Prize) — 4th Belt and Road Academic Forum",
+    issuer: "International College, Northwestern Polytechnical University, China.",
+    issueDate: "4 December 2026",
+    description:
+      "Awarded First Prize (Certificate of Honor) in the Oral Presentation of Scholarly Articles at the 4th Belt and Road Academic Forum by the International College of Northwestern Polytechnical University, recognizing masterful delivery, intellectual depth, compelling engagement, and scholarly contribution.",
+    skills: ["Oral Presentation", "Research Excellence", "Academic Research", "Public Speaking"],
+    imageUrl: "/fourthBeltAndRoad.jpg",
+    credentialUrl: "/fourthBeltAndRoad.jpg",
+  },
+  {
     anchor: "teaching-assistant-npu",
     title: "Teaching Assistant — Northwestern Polytechnical University",
     issuer: "International College, Northwestern Polytechnical University, China.",
@@ -341,7 +352,7 @@ const Certifications: FC = () => {
                   <p className="text-sm text-indigo-600 font-medium">
                     {certification.issuer}
                   </p>
-                  <p className="text-xs md:text-sm text-gray-500" style={certification.course ? { flexShrink: 0, marginLeft: 12 } : undefined}>{certification.issueDate}</p>
+                  <p className="text-xs md:text-sm text-gray-500" style={certification.course || certification.description ? { flexShrink: 0, marginLeft: 12 } : undefined}>{certification.issueDate}</p>
                 </div>
                 
                 {certification.course && <p className="mt-3 text-sm text-gray-600">Course: {certification.course}</p>}
